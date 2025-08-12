@@ -1,0 +1,179 @@
+body {
+    font-family: Arial, sans-serif;
+    background-image: url("/images/bg.jpg");
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* Colored bar on left */
+.todo-item::before {
+    content: "📝"; /* You can replace with ✅, 🌟, 📌, etc. */
+    position: absolute;
+    left: -30px; /* adjust distance from task box */
+    font-size: 20px;
+}
+
+/* Checkbox styling */
+.todo-item input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.todo-text {
+    flex-grow: 1;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+.delete-btn {
+    background-color: red;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+
+.todo-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 320px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    animation: popIn 0.6s ease forwards, floaty 4s ease-in-out infinite; /* ✨ added */
+    transform: scale(0.8); /* start smaller before animation */
+}
+
+/* ✨ Hover glow */
+.todo-container:hover {
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4), 0 4px 15px rgba(0,0,0,0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+/* ✨ Keyframes for pop-in */
+@keyframes popIn {
+    0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+    60% { transform: scale(1.05) translateY(-5px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* ✨ Keyframes for floating effect */
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+#date {
+    text-align: center;
+    color: gray;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.input-section {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#addTaskBtn {
+    background: #28a745;
+    color: white;
+}
+#addTaskBtn:hover {
+    background: #218838;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+.filters button {
+    background: #f0f0f0;
+    color: #333;
+}
+.filters .active {
+    background: #5563DE;
+    color: white;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+li.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    padding: 4px 8px;
+}
+.delete-btn:hover {
+    background: darkred;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+#clearCompleted {
+    background: #dc3545;
+    color: white;
+}
+#clearCompleted:hover {
+    background: #b02a37;
+}
